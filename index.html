@@ -734,12 +734,21 @@ html[data-time="dawn"] .gallery-overlay,html[data-time="morning"] .gallery-overl
   .awards-list li{gap:.5rem}
 }
 </style>
+
+<style>
+/* 夕・夜ロゴのfood色と写真内キャプション（2026-12-13） */
+.logo-img,.footer-logo-img{filter:none!important}
+.logo-light{display:none!important}
+html[data-time="dusk"] .logo-dark,html[data-time="night"] .logo-dark{display:none!important}
+html[data-time="dusk"] .logo-light,html[data-time="night"] .logo-light{display:block!important}
+.gallery-overlay,.gallery-overlay *{color:#f5f0e8!important}
+</style>
 </head>
 <body>
 
 <!-- NAV -->
 <nav>
-  <a href="#" class="logo"><img src="logo.png" alt="syukoc.foodphoto" class="logo-img"></a>
+  <a href="#" class="logo"><img src="logo.png" alt="syukoc.foodphoto" class="logo-img logo-dark"><img src="logo-light.png" alt="" aria-hidden="true" class="logo-img logo-light"></a>
   <ul>
     <li><a href="#portfolio">Work</a></li>
     <li><a href="#about">About</a></li>
@@ -865,7 +874,7 @@ html[data-time="dawn"] .gallery-overlay,html[data-time="morning"] .gallery-overl
 
 <!-- FOOTER -->
 <footer>
-  <div class="footer-logo"><img src="logo.png" alt="syukoc.foodphoto" class="footer-logo-img"></div>
+  <div class="footer-logo"><img src="logo.png" alt="syukoc.foodphoto" class="footer-logo-img logo-dark"><img src="logo-light.png" alt="" aria-hidden="true" class="footer-logo-img logo-light"></div>
   <p class="footer-copy">© 2026 syukoc.foodphoto / 奥村昌弘. All rights reserved. — Nagoya, Japan</p>
   <div class="footer-actions">
     <a class="footer-official" href="https://syukoc.net" target="_blank" rel="noopener">Official Website — syukoc.net</a>
