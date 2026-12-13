@@ -645,6 +645,45 @@
   .filter-btn:hover { opacity: 0.85; }
   .filter-btn.active { opacity: 1; color: var(--gold); }
   .gallery-item.hidden { display: none; }
+
+  /* Museum of Light layer (2026-12-13) — light on walls only, never over the works */
+  body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none}
+  body>*:not(nav):not(.lightbox){position:relative;z-index:1}
+  .open-guide{font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-light);margin:-.6rem 0 1.4rem}
+  .today-plate{margin-top:1.4rem;font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;color:rgba(245,240,232,.75)}
+  .portfolio-header{position:relative;padding-top:3.2rem}
+  .portfolio-header::before{content:"";position:absolute;left:0;top:0;width:min(420px,78vw);height:40px;border:1px solid rgba(201,168,76,.45);border-bottom:none;border-radius:210px 210px 0 0}
+  html[data-season="spring"] .portfolio-header::before{border-color:rgba(214,150,160,.6)}
+  html[data-season="summer"] .portfolio-header::before{border-color:rgba(130,170,190,.6)}
+  html[data-season="autumn"] .portfolio-header::before{border-color:rgba(205,140,80,.65)}
+  html[data-season="winter"] .portfolio-header::before{border-color:rgba(170,180,195,.6)}
+  .wall-glow{position:fixed;inset:0;z-index:0;pointer-events:none}
+  .museum-controls{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-top:1.2rem}
+  .museum-controls button{font-family:inherit;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;padding:.55rem 1.1rem;min-height:40px;border-radius:999px;border:1px solid rgba(201,168,76,.5);background:transparent;color:var(--cream);cursor:pointer}
+  .museum-controls button[aria-pressed="true"]{background:var(--gold);color:#171106;border-color:var(--gold)}
+  /* Day — gray marble gallery walls (hero stays a dark entrance) */
+  html[data-time="dawn"],html[data-time="morning"],html[data-time="day"]{--black:#ebe8df;--cream:#211c14;--gray:#7d7260;--gold:#96742f;--gold-light:#7d5f24;--gold-dim:#a98c4e}
+  html[data-time="dawn"] body,html[data-time="morning"] body,html[data-time="day"] body{background-image:linear-gradient(112deg,transparent 44%,rgba(130,122,108,.14) 45.2%,transparent 47%),linear-gradient(64deg,transparent 66%,rgba(130,122,108,.11) 67.2%,transparent 69.5%)}
+  html[data-time="dawn"] nav,html[data-time="morning"] nav,html[data-time="day"] nav{background:rgba(248,245,238,.92)}
+  html[data-time="dawn"] .logo-img,html[data-time="morning"] .logo-img,html[data-time="day"] .logo-img,
+  html[data-time="dawn"] .footer-logo-img,html[data-time="morning"] .footer-logo-img,html[data-time="day"] .footer-logo-img{filter:none}
+  html[data-time="dawn"] .hero-content,html[data-time="morning"] .hero-content,html[data-time="day"] .hero-content{color:#f5f0e8}
+  html[data-time="dawn"] .hero-sub,html[data-time="morning"] .hero-sub,html[data-time="day"] .hero-sub{color:rgba(245,240,232,.75)}
+  html[data-time="dawn"] .about-body,html[data-time="morning"] .about-body,html[data-time="day"] .about-body{color:rgba(33,28,20,.78)}
+  html[data-time="dawn"] .stat-label,html[data-time="morning"] .stat-label,html[data-time="day"] .stat-label{color:rgba(33,28,20,.55)}
+  html[data-time="dawn"] .about-cta-text,html[data-time="morning"] .about-cta-text,html[data-time="day"] .about-cta-text{color:rgba(33,28,20,.75)}
+  html[data-time="dawn"] footer,html[data-time="morning"] footer,html[data-time="day"] footer{background:#e2ded2}
+  html[data-time="dawn"] .footer-copy,html[data-time="morning"] .footer-copy,html[data-time="day"] .footer-copy{color:rgba(33,28,20,.55)}
+  html[data-time="dawn"] .footer-route,html[data-time="morning"] .footer-route,html[data-time="day"] .footer-route{color:rgba(33,28,20,.5)}
+  /* Dusk — amber walls, yellow shaft on the wall layer only */
+  html[data-time="dusk"]{--black:#241a10;--gold:#e2a862;--gold-light:#f0bc7e}
+  html[data-time="dusk"] body::before{background:linear-gradient(102deg,rgba(255,196,96,.20) 0%,rgba(255,176,76,.08) 32%,transparent 58%)}
+  /* Night — black gallery, spotlight follows the visitor on the wall layer */
+  html[data-time="night"]{--black:#070605}
+  html[data-time="night"] body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle 46vmax at var(--spot-x,50%) var(--spot-y,38%),rgba(255,232,196,.13),transparent 68%)}
+
+  .entrance-line{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.35rem;color:rgba(245,240,232,.9);margin-top:1.6rem}
+  .awards-headline{font-size:.85rem;letter-spacing:.12em;color:var(--cream);opacity:.85;margin-bottom:1rem}
 </style>
 </head>
 <body>
@@ -655,7 +694,7 @@
   <ul>
     <li><a href="#portfolio">Work</a></li>
     <li><a href="#about">About</a></li>
-    <li><a href="https://syukoc.net" target="_blank" rel="noopener">Official Website</a></li>
+    <li><a href="https://syukoc.net" target="_blank" rel="noopener">Commissions</a></li>
   </ul>
 </nav>
 
@@ -666,6 +705,7 @@
   <div class="hero-overlay"></div>
   <div class="hero-content">
     <p class="hero-eyebrow">Food Photography — Nagoya</p>
+    <p class="open-guide" id="openGuide">Now showing in gallery light</p>
     <h1 class="hero-title">
       光と影が<br>
       <em>語る</em>一皿。
@@ -674,6 +714,8 @@
       名古屋を拠点に、料理の本質を光・構図・質感で捉えるフード専門カメラマン。レストラン、食品ブランド、出版メディアへのビジュアル制作。
     </p>
     <a href="#portfolio" class="hero-cta">View Portfolio</a>
+    <p class="entrance-line">Light, before it leaves</p>
+    <p class="today-plate" id="todayPlate"></p>
   </div>
   <div class="scroll-line">
     <span>Scroll</span>
@@ -716,12 +758,12 @@
     </h2>
     <p class="about-body">
       奥村昌弘（おくむらまさひろ）。名古屋を拠点に活動するフード<span class="nb">専門カメラマン。</span><br><br>
-      レストラン、食品メーカー、料理雑誌など多岐にわたるクライアントに向け、料理の持つ情感・質感・温度感を光と構図で表現することを専門としています。MUSE Photography Awards、European Photography Awards、London Photography Awardsでのゴールド受賞をはじめ、国内外のアワードで10を超える受賞歴を持ち、食の視覚表現において高い評価を<span class="nb">得ています。</span><br><br>
+      レストラン、食品メーカー、料理雑誌など多岐にわたるクライアントに向け、料理の持つ情感・質感・温度感を光と構図で表現することを専門としています。MUSE Photography Awards、European Photography Awards、London Photography Awardsでのゴールド受賞をはじめ、国内外のアワードで12の受賞歴を持ち、食の視覚表現において高い評価を<span class="nb">得ています。</span><br><br>
       一枚の写真が、ブランドの価値を変える。その信念を胸に、妥協のないビジュアルをお届けします。
     </p>
     <div class="about-stats">
       <div>
-        <span class="stat-num">10+</span>
+        <span class="stat-num">12</span>
         <span class="stat-label">Award Wins</span>
       </div>
       <div>
@@ -735,7 +777,10 @@
     </div>
     <div class="awards">
       <div class="awards-label">Selected Awards</div>
+      <p class="awards-headline">12 international awards · 100 works published on 1X</p>
       <ul class="awards-list">
+        <li><span class="aw-year">2026</span><span class="aw-name">Global Lens Awards — Food &amp; Beverage</span><span class="aw-result">Second Place</span></li>
+        <li><span class="aw-year">2026</span><span class="aw-name">TIFA (Tokyo International Foto Awards) — Advertising, Food/Beverage</span><span class="aw-result">Honorable Mention ×2</span></li>
         <li><span class="aw-year">2025</span><span class="aw-name">London Photography Awards</span><span class="aw-result">Gold</span></li>
         <li><span class="aw-year">2025</span><span class="aw-name">European Photography Awards</span><span class="aw-result">Gold</span></li>
         <li><span class="aw-year">2025</span><span class="aw-name">Global Photography Awards</span><span class="aw-result">Silver</span></li>
@@ -775,7 +820,7 @@
   <p class="footer-copy">© 2026 syukoc.foodphoto / 奥村昌弘. All rights reserved. — Nagoya, Japan</p>
   <div class="footer-actions">
     <a class="footer-official" href="https://syukoc.net" target="_blank" rel="noopener">Official Website — syukoc.net</a>
-    <p class="footer-route">Commissions · Pricing · Contact</p>
+    <p class="footer-route">For commissions, please continue to syukoc.net</p>
     <div class="footer-social">
       <a href="https://www.instagram.com/syukoc" target="_blank" rel="noopener">Instagram</a>
     </div>
@@ -1095,5 +1140,101 @@ document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
     <div class="lightbox-tag" id="lbTag"></div>
   </div>
 </div>
+
+<script>
+(function(){
+  var h=new Date().getHours();
+  var q=new URLSearchParams(location.search).get('time');
+  var forced={dawn:6,morning:9,day:13,dusk:17,night:21}[q];
+  if(forced!==undefined) h=forced;
+  var band=(h>=5&&h<8)?'dawn':(h>=8&&h<11)?'morning':(h>=11&&h<16)?'day':(h>=16&&h<19)?'dusk':'night';
+  document.documentElement.setAttribute('data-time',band);
+  var m=new Date().getMonth()+1;
+  document.documentElement.setAttribute('data-season',(m>=3&&m<=5)?'spring':(m>=6&&m<=8)?'summer':(m>=9&&m<=11)?'autumn':'winter');
+  var guides={dawn:'Now showing in morning light',morning:'Now showing in morning light',day:'Now showing in daylight',dusk:'Evening light falls on the gallery walls',night:'Night exhibition — follow the spotlight'};
+  function applyGuide(b){
+    var g=document.getElementById('openGuide'); if(g) g.textContent=guides[b]||'';
+    document.querySelectorAll('.museum-controls button[data-band]').forEach(function(btn){
+      btn.setAttribute('aria-pressed',btn.getAttribute('data-band')===b?'true':'false');
+    });
+  }
+  // 本日の一作 — 日替わりでヒーロー作品が入れ替わる
+  if(typeof galleryItems!=='undefined' && galleryItems.length){
+    var now=new Date();
+    var dayNum=Math.floor((now-new Date(now.getFullYear(),0,0))/86400000);
+    var w=galleryItems[dayNum%galleryItems.length];
+    var heroImg=document.querySelector('.hero-single img');
+    if(heroImg){ heroImg.src=w.src; heroImg.alt=w.label+' — food photography by Masahiro Okumura (syukoc)'; }
+    var plate=document.getElementById('todayPlate');
+    if(plate) plate.textContent='Work of the Day — '+w.label;
+  }
+  // スクロールで壁の明暗が移ろう
+  var glow=document.createElement('div'); glow.className='wall-glow'; glow.setAttribute('aria-hidden','true');
+  document.body.appendChild(glow);
+  var ticking=false;
+  function paint(){
+    var max=document.documentElement.scrollHeight-window.innerHeight;
+    var p=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;
+    var x=15+p*70,y=8+p*55,a=0.04+Math.sin(p*Math.PI)*0.09;
+    glow.style.background='radial-gradient(ellipse 75% 55% at '+x+'% '+y+'%, rgba(255,226,180,'+a.toFixed(3)+'), transparent 68%)';
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){ if(!ticking){ticking=true;requestAnimationFrame(paint);} },{passive:true});
+  paint();
+  // 夜のスポットライト
+  var spotTick=false;
+  function spot(x,y){ if(spotTick) return; spotTick=true; requestAnimationFrame(function(){
+    document.documentElement.style.setProperty('--spot-x',x+'px');
+    document.documentElement.style.setProperty('--spot-y',y+'px'); spotTick=false; }); }
+  window.addEventListener('pointermove',function(e){spot(e.clientX,e.clientY);},{passive:true});
+  window.addEventListener('touchmove',function(e){var t=e.touches[0]; if(t) spot(t.clientX,t.clientY);},{passive:true});
+  // フッター: 光の切替＋館内の音
+  var footer=document.querySelector('footer');
+  if(footer){
+    var controls=document.createElement('div'); controls.className='museum-controls';
+    [['day','Day'],['dusk','Dusk'],['night','Night']].forEach(function(pair){
+      var b=document.createElement('button'); b.type='button'; b.textContent=pair[1]; b.setAttribute('data-band',pair[0]);
+      b.addEventListener('click',function(){ document.documentElement.setAttribute('data-time',pair[0]); applyGuide(pair[0]); });
+      controls.appendChild(b);
+    });
+    var soundBtn=document.createElement('button'); soundBtn.type='button';
+    soundBtn.textContent='Gallery Sound'; soundBtn.setAttribute('aria-pressed','false');
+    controls.appendChild(soundBtn);
+    footer.appendChild(controls);
+    var ctx=null,master=null,tickTimer=null;
+    function startSound(){
+      ctx=new (window.AudioContext||window.webkitAudioContext)();
+      master=ctx.createGain(); master.gain.value=0; master.connect(ctx.destination);
+      var len=ctx.sampleRate*2,buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0),last=0;
+      for(var i=0;i<len;i++){var white=Math.random()*2-1;last=(last+0.02*white)/1.02;d[i]=last*3.2;}
+      var src=ctx.createBufferSource(); src.buffer=buf; src.loop=true;
+      var filt=ctx.createBiquadFilter(); filt.type='lowpass'; filt.frequency.value=420;
+      var g=ctx.createGain(); g.gain.value=0.5;
+      src.connect(filt); filt.connect(g); g.connect(master); src.start();
+      function tick(){ if(!ctx) return;
+        var o=ctx.createOscillator(),og=ctx.createGain();
+        o.type='sine'; o.frequency.value=1560;
+        og.gain.setValueAtTime(0,ctx.currentTime);
+        og.gain.linearRampToValueAtTime(0.035,ctx.currentTime+0.01);
+        og.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+0.35);
+        o.connect(og); og.connect(master); o.start(); o.stop(ctx.currentTime+0.4);
+        tickTimer=setTimeout(tick,4200+Math.random()*3600);
+      }
+      tickTimer=setTimeout(tick,1600);
+      master.gain.linearRampToValueAtTime(0.16,ctx.currentTime+1.6);
+    }
+    function stopSound(){
+      if(tickTimer) clearTimeout(tickTimer);
+      if(ctx){var c=ctx;ctx=null;master.gain.linearRampToValueAtTime(0,c.currentTime+0.6);setTimeout(function(){c.close();},700);}
+    }
+    soundBtn.addEventListener('click',function(){
+      var on=soundBtn.getAttribute('aria-pressed')==='true';
+      if(on){stopSound();soundBtn.setAttribute('aria-pressed','false');}
+      else{startSound();soundBtn.setAttribute('aria-pressed','true');}
+    });
+  }
+  applyGuide(band);
+})();
+</script>
 </body>
 </html>
