@@ -685,6 +685,30 @@
   .entrance-line{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.35rem;color:rgba(245,240,232,.9);margin-top:1.6rem}
   .awards-headline{font-size:.85rem;letter-spacing:.12em;color:var(--cream);opacity:.85;margin-bottom:1rem}
 </style>
+
+<style>
+/* 文字色と背景の整合＋横揺れ防止（2026-12-13） */
+html,body{overflow-x:clip;max-width:100%}
+img,video{max-width:100%}
+.gallery,.portfolio-header,.about-stats,.awards-list{max-width:100%}
+.awards-list li{flex-wrap:wrap}
+.aw-name{overflow-wrap:anywhere;min-width:0}
+/* 入口は暗い館内 — 全時間帯で明るい文字 */
+.hero .open-guide{color:#e8c97a}
+.hero .hero-eyebrow{color:#e8c97a}
+.hero .today-plate{color:rgba(245,240,232,.85)}
+/* 昼の大理石 — 薄いクリーム文字を濃色へ */
+html[data-time="dawn"] .footer-social a,html[data-time="morning"] .footer-social a,html[data-time="day"] .footer-social a{color:rgba(33,28,20,.62)}
+html[data-time="dawn"] .museum-controls button,html[data-time="morning"] .museum-controls button,html[data-time="day"] .museum-controls button{color:#211c14;border-color:rgba(150,116,47,.55)}
+html[data-time="dawn"] .museum-controls button[aria-pressed="true"],html[data-time="morning"] .museum-controls button[aria-pressed="true"],html[data-time="day"] .museum-controls button[aria-pressed="true"]{background:#96742f;color:#fff;border-color:#96742f}
+html[data-time="dawn"] .filter-btn,html[data-time="morning"] .filter-btn,html[data-time="day"] .filter-btn{color:#211c14}
+html[data-time="dawn"] .filter-btn.active,html[data-time="morning"] .filter-btn.active,html[data-time="day"] .filter-btn.active{color:#7d5f24}
+html[data-time="dawn"] .about-signature,html[data-time="morning"] .about-signature,html[data-time="day"] .about-signature{color:#7d5f24}
+html[data-time="dawn"] .awards-headline,html[data-time="morning"] .awards-headline,html[data-time="day"] .awards-headline{color:#211c14}
+html[data-time="dawn"] .onex-note,html[data-time="morning"] .onex-note,html[data-time="day"] .onex-note{color:#211c14}
+html[data-time="dawn"] #about,html[data-time="morning"] #about,html[data-time="day"] #about{background:#e9e5da}
+html[data-time="dawn"] .gallery-overlay,html[data-time="morning"] .gallery-overlay,html[data-time="day"] .gallery-overlay{color:#f5f0e8}
+</style>
 </head>
 <body>
 
