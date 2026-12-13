@@ -878,7 +878,7 @@ html[data-time="dusk"] .logo-light,html[data-time="night"] .logo-light{display:b
   <p class="footer-copy">© 2026 syukoc.foodphoto / 奥村昌弘. All rights reserved. — Nagoya, Japan</p>
   <div class="footer-actions">
     <a class="footer-official" href="https://syukoc.net" target="_blank" rel="noopener">Official Website — syukoc.net</a>
-    <p class="footer-route">For commissions, please continue to syukoc.net</p>
+    <p class="footer-route">For commissions in this light, please continue to syukoc.net</p>
     <div class="footer-social">
       <a href="https://www.instagram.com/syukoc" target="_blank" rel="noopener">Instagram</a>
     </div>
@@ -1025,7 +1025,8 @@ function drawGallery() {
     cap.textContent = item.label;
     var tg = document.createElement('div');
     tg.className = 'gallery-tag';
-    tg.textContent = item.tag;
+    var useMap = {'Fine Dining':'For menus & brand visuals','Editorial':'For magazines & features','Commercial':'For packaging & campaigns','Bakery':'For seasonal product launches','Restaurant':'For menus & storefronts','Japanese':'For wagashi & tea brands','Confection':'For gift & EC pages'};
+    tg.textContent = item.tag + ' — ' + (useMap[item.tag] || 'For commissions');
     overlay.appendChild(cap);
     overlay.appendChild(tg);
     div.appendChild(img);
