@@ -722,6 +722,18 @@ html[data-time="dawn"] .gallery-overlay,html[data-time="morning"] .gallery-overl
   nav{padding-left:1.25rem;padding-right:1.25rem}
 }
 </style>
+
+<style>
+/* About以下がスマホで右に詰まる問題（2026-12-13） */
+@media (max-width:760px){
+  #about{grid-template-columns:1fr;gap:2.5rem}
+  .about-visual{max-width:420px;margin:0 auto;width:100%}
+  .about-accent{left:-10px;top:-10px}
+  .about-accent2{right:-10px;bottom:-10px}
+  .about-stats{gap:1rem}
+  .awards-list li{gap:.5rem}
+}
+</style>
 </head>
 <body>
 
