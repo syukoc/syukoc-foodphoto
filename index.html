@@ -709,6 +709,19 @@ html[data-time="dawn"] .onex-note,html[data-time="morning"] .onex-note,html[data
 html[data-time="dawn"] #about,html[data-time="morning"] #about,html[data-time="day"] #about{background:#e9e5da}
 html[data-time="dawn"] .gallery-overlay,html[data-time="morning"] .gallery-overlay,html[data-time="day"] .gallery-overlay{color:#f5f0e8}
 </style>
+
+<style>
+/* Selected Works見出し横の日本語が右に見切れる問題（2026-12-13） */
+.portfolio-header{flex-wrap:wrap;gap:1rem}
+.portfolio-note{max-width:min(220px,100%);overflow-wrap:anywhere}
+@media (max-width:760px){
+  section{padding-left:1.25rem;padding-right:1.25rem}
+  .portfolio-header{flex-direction:column;align-items:flex-start}
+  .portfolio-note{text-align:left;max-width:100%}
+  .hero{padding-left:1.25rem;padding-right:1.25rem}
+  nav{padding-left:1.25rem;padding-right:1.25rem}
+}
+</style>
 </head>
 <body>
 
