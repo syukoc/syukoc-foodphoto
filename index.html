@@ -746,6 +746,31 @@ html[data-time="dusk"] .logo-dark,html[data-time="night"] .logo-dark{display:non
 html[data-time="dusk"] .logo-light,html[data-time="night"] .logo-light{display:block!important}
 .gallery-overlay,.gallery-overlay *{color:#f5f0e8!important}
 </style>
+
+<style>
+/* ロゴ縦横比の修正（2026-12-20）— flexに横幅を潰され高さ固定のまま歪んでいた */
+.logo,.footer-logo{flex:0 0 auto}
+.logo-img,.footer-logo-img{flex:0 0 auto;width:auto;max-width:none;object-fit:contain}
+footer{flex-wrap:wrap;gap:1.5rem}
+@media (max-width:760px){
+  .logo-img{height:27px}
+  nav ul{gap:1rem}
+  nav a{letter-spacing:.14em}
+}
+@media (max-width:380px){
+  .logo-img{height:24px}
+  nav ul{gap:.8rem}
+}
+/* 昼ロゴ(logo.png)は画像内に余白があり夕・夜ロゴより小さく見えるため、余白分を負マージンで相殺して実寸を揃える */
+.logo-img.logo-dark{height:75.7px;margin:-13.1px -30.6px -16.6px -26.9px}
+.footer-logo-img.logo-dark{height:65.8px;margin:-11.4px -26.6px -14.5px -23.4px}
+@media (max-width:760px){
+  .logo-img.logo-dark{height:44.4px;margin:-7.7px -18px -9.8px -15.8px}
+}
+@media (max-width:380px){
+  .logo-img.logo-dark{height:39.5px;margin:-6.8px -16px -8.7px -14px}
+}
+</style>
 </head>
 <body>
 
