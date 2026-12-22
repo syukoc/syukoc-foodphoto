@@ -32,7 +32,7 @@
     --gold-dim: #8a6e2f;
     --cream: #f5f0e8;
     --white: #ffffff;
-    --gray: #888;
+    --gray: #9a8d7a;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -653,10 +653,10 @@
   .today-plate{margin-top:1.4rem;font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;color:rgba(245,240,232,.75)}
   .portfolio-header{position:relative;padding-top:3.2rem}
   .portfolio-header::before{content:"";position:absolute;left:0;top:0;width:min(420px,78vw);height:40px;border:1px solid rgba(201,168,76,.45);border-bottom:none;border-radius:210px 210px 0 0}
-  html[data-season="spring"] .portfolio-header::before{border-color:rgba(214,150,160,.6)}
-  html[data-season="summer"] .portfolio-header::before{border-color:rgba(130,170,190,.6)}
-  html[data-season="autumn"] .portfolio-header::before{border-color:rgba(205,140,80,.65)}
-  html[data-season="winter"] .portfolio-header::before{border-color:rgba(170,180,195,.6)}
+  html[data-season="spring"] .portfolio-header::before{border-color:rgba(214,150,160,0.32)}
+  html[data-season="summer"] .portfolio-header::before{border-color:rgba(130,170,190,0.32)}
+  html[data-season="autumn"] .portfolio-header::before{border-color:rgba(205,140,80,0.32)}
+  html[data-season="winter"] .portfolio-header::before{border-color:rgba(170,180,195,0.32)}
   .wall-glow{position:fixed;inset:0;z-index:0;pointer-events:none}
   .museum-controls{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-top:1.2rem}
   .museum-controls button{font-family:inherit;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;padding:.55rem 1.1rem;min-height:40px;border-radius:999px;border:1px solid rgba(201,168,76,.5);background:transparent;color:var(--cream);cursor:pointer}
@@ -686,6 +686,7 @@
   .awards-headline{font-size:.85rem;letter-spacing:.12em;color:var(--cream);opacity:.85;margin-bottom:1rem}
 body p,body li{text-wrap:pretty;line-break:strict;overflow-wrap:break-word}
 h1,h2,h3{text-wrap:balance;line-break:strict}
+.filter-btn{min-height:44px;padding:.5rem 0}
 </style>
 
 <style>
@@ -819,13 +820,10 @@ footer{flex-wrap:wrap;gap:1.5rem}
   </div>
   <div class="gallery-filters" id="galleryFilters">
     <button class="filter-btn active" data-filter="All">All</button>
-    <button class="filter-btn" data-filter="Fine Dining">Fine Dining</button>
-    <button class="filter-btn" data-filter="Editorial">Editorial</button>
-    <button class="filter-btn" data-filter="Commercial">Commercial</button>
-    <button class="filter-btn" data-filter="Bakery">Bakery</button>
-    <button class="filter-btn" data-filter="Restaurant">Restaurant</button>
+    <button class="filter-btn" data-filter="Still Life">Still Life</button>
+    <button class="filter-btn" data-filter="Bakery &amp; Sweets">Bakery &amp; Sweets</button>
     <button class="filter-btn" data-filter="Japanese">Japanese</button>
-    <button class="filter-btn" data-filter="Confection">Confection</button>
+    <button class="filter-btn" data-filter="Commercial">Commercial</button>
   </div>
   <div class="gallery" id="gallery"></div>
 </section>
@@ -843,8 +841,7 @@ footer{flex-wrap:wrap;gap:1.5rem}
       料理が持つ<br><em>表情</em>を、光で。
     </h2>
     <p class="about-body">
-      奥村昌弘（おくむらまさひろ）。名古屋を拠点に活動するフード<span class="nb">専門カメラマン。</span><br><br>
-      レストラン、食品メーカー、料理雑誌など多岐にわたるクライアントに向け、料理の持つ情感・質感・温度感を光と構図で表現することを専門としています。MUSE Photography Awards、European Photography Awards、London Photography Awardsでのゴールド受賞をはじめ、国内外のアワードで12の受賞歴を持っています。<br><br>
+      奥村昌弘（おくむらまさひろ）。名古屋を拠点に、料理の情感・質感・温度感を光と構図で表現するフード専門カメラマン。国際写真賞で12の受賞歴を持っています。<br><br>
       Food photographer in Nagoya, working with chiaroscuro light and still life
     </p>
     <div class="about-stats">
@@ -869,13 +866,6 @@ footer{flex-wrap:wrap;gap:1.5rem}
         <li><span class="aw-year">2026</span><span class="aw-name">TIFA (Tokyo International Foto Awards) — Advertising, Food/Beverage</span><span class="aw-result">Honorable Mention ×2</span></li>
         <li><span class="aw-year">2025</span><span class="aw-name">London Photography Awards</span><span class="aw-result">Gold</span></li>
         <li><span class="aw-year">2025</span><span class="aw-name">European Photography Awards</span><span class="aw-result">Gold</span></li>
-        <li><span class="aw-year">2025</span><span class="aw-name">Global Photography Awards</span><span class="aw-result">Silver</span></li>
-        <li><span class="aw-year">2025</span><span class="aw-name">1839 Awards — Still Life</span><span class="aw-result">Silver</span></li>
-        <li><span class="aw-year">2024</span><span class="aw-name">MUSE Photography Awards</span><span class="aw-result">Gold</span></li>
-        <li><span class="aw-year">2024</span><span class="aw-name">European Photography Awards</span><span class="aw-result">Gold</span></li>
-        <li><span class="aw-year">2024</span><span class="aw-name">Global Photography Awards</span><span class="aw-result">Silver</span></li>
-        <li><span class="aw-year">2024</span><span class="aw-name">reFocus Awards — World Photo Annual, Advertising &amp; Commercial, Photographer of the Year</span><span class="aw-result">Gold &amp; Silver</span></li>
-        <li><span class="aw-year">2023</span><span class="aw-name">FPA Professional Food Photography Award</span><span class="aw-result">Bronze</span></li>
       </ul>
     </div>
     <div class="awards">
@@ -885,8 +875,6 @@ footer{flex-wrap:wrap;gap:1.5rem}
         <li><span class="aw-year">2026</span><a class="aw-name" href="https://1x.com/photo/3791475" target="_blank" rel="noopener">Silent Tea</a></li>
         <li><span class="aw-year">2026</span><a class="aw-name" href="https://1x.com/photo/3789179" target="_blank" rel="noopener">Cubes in Muted Light</a><span class="aw-result">100th Work</span></li>
         <li><span class="aw-year">2026</span><a class="aw-name" href="https://1x.com/photo/3789178" target="_blank" rel="noopener">Braided Crust in Shadow</a></li>
-        <li><span class="aw-year">2026</span><a class="aw-name" href="https://1x.com/photo/3786603" target="_blank" rel="noopener">Duality in Glaze</a></li>
-        <li><span class="aw-year">2026</span><a class="aw-name" href="https://1x.com/photo/3786169" target="_blank" rel="noopener">The Quiet Table</a></li>
       </ul>
     </div>
     <div class="about-signature">Masahiro Okumura</div>
@@ -905,8 +893,6 @@ footer{flex-wrap:wrap;gap:1.5rem}
   <div class="footer-logo"><img src="logo.png" alt="syukoc.foodphoto" class="footer-logo-img logo-dark"><img src="logo-light.png" alt="" aria-hidden="true" class="footer-logo-img logo-light"></div>
   <p class="footer-copy">© 2026 syukoc.foodphoto / 奥村昌弘. All rights reserved. — Nagoya, Japan</p>
   <div class="footer-actions">
-    <a class="footer-official" href="https://syukoc.net" target="_blank" rel="noopener">Official Website — syukoc.net</a>
-    <p class="footer-route">For commissions in this light, please continue to syukoc.net</p>
     <div class="footer-social">
       <a href="https://www.syukoc.net/privacy/" target="_blank" rel="noopener" style="align-self:center">Privacy Policy</a>
       <a class="ig-icon" href="https://www.instagram.com/syukoc" target="_blank" rel="noopener" aria-label="Instagram @syukoc"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></svg></a>
@@ -1018,20 +1004,20 @@ window.addEventListener('load', () => {
 
 /* ─── Gallery ─── */
 const galleryItems = [
-  { label: "The Quiet Table", tag: "Editorial", src: "images/16-the-quiet-table.jpg" },
-  { label: "Soufflé Cheesecake", tag: "Fine Dining", src: "images/01-souffle-cheesecake.jpg" },
+  { label: "The Quiet Table", tag: "Still Life", src: "images/16-the-quiet-table.jpg" },
+  { label: "Soufflé Cheesecake", tag: "Bakery & Sweets", src: "images/01-souffle-cheesecake.jpg" },
   { label: "Strawberry Splash", tag: "Commercial", src: "images/02-strawberry-splash.jpg" },
-  { label: "Artisan Sourdough", tag: "Bakery", src: "images/03-artisan-sourdough.jpg" },
-  { label: "Strawberry Still Life", tag: "Editorial", src: "images/04-strawberry-still-life.jpg" },
-  { label: "Focaccia Sandwich", tag: "Restaurant", src: "images/05-focaccia-sandwich.jpg" },
-  { label: "Mango Tart", tag: "Confection", src: "images/06-mango-tart.jpg" },
+  { label: "Artisan Sourdough", tag: "Bakery & Sweets", src: "images/03-artisan-sourdough.jpg" },
+  { label: "Strawberry Still Life", tag: "Still Life", src: "images/04-strawberry-still-life.jpg" },
+  { label: "Focaccia Sandwich", tag: "Commercial", src: "images/05-focaccia-sandwich.jpg" },
+  { label: "Mango Tart", tag: "Bakery & Sweets", src: "images/06-mango-tart.jpg" },
   { label: "Onigiri Selection", tag: "Japanese", src: "images/07-onigiri-selection.jpg" },
-  { label: "Chocolate Éclair", tag: "Fine Dining", src: "images/08-chocolate-eclair.jpg" },
-  { label: "Mandarin Still Life", tag: "Editorial", src: "images/09-mandarin-still-life.jpg" },
-  { label: "Nut-Filled Bread", tag: "Restaurant", src: "images/10-nut-filled-bread.jpg" },
+  { label: "Chocolate Éclair", tag: "Bakery & Sweets", src: "images/08-chocolate-eclair.jpg" },
+  { label: "Mandarin Still Life", tag: "Still Life", src: "images/09-mandarin-still-life.jpg" },
+  { label: "Nut-Filled Bread", tag: "Bakery & Sweets", src: "images/10-nut-filled-bread.jpg" },
   { label: "Hanami Dango", tag: "Japanese", src: "images/11-hanami-dango.jpg" },
-  { label: "Chocolate Petit Gâteau", tag: "Fine Dining", src: "images/12-chocolate-petit-gateau.jpg" },
-  { label: "Croissant", tag: "Bakery", src: "images/13-croissant.jpg" },
+  { label: "Chocolate Petit Gâteau", tag: "Bakery & Sweets", src: "images/12-chocolate-petit-gateau.jpg" },
+  { label: "Croissant", tag: "Bakery & Sweets", src: "images/13-croissant.jpg" },
   { label: "Monaka & Matcha", tag: "Japanese", src: "images/14-monaka-matcha.jpg" },
   { label: "Floating Madeleine", tag: "Commercial", src: "images/15-floating-madeleine.jpg" }
 ];
@@ -1054,7 +1040,7 @@ function drawGallery() {
     cap.textContent = item.label;
     var tg = document.createElement('div');
     tg.className = 'gallery-tag';
-    var useMap = {'Fine Dining':'For menus & brand visuals','Editorial':'For magazines & features','Commercial':'For packaging & campaigns','Bakery':'For seasonal product launches','Restaurant':'For menus & storefronts','Japanese':'For wagashi & tea brands','Confection':'For gift & EC pages'};
+    var useMap = {'Still Life':'Chiaroscuro still life','Bakery & Sweets':'For seasonal product launches','Japanese':'For wagashi & tea brands','Commercial':'For packaging & campaigns'};
     tg.textContent = item.tag + ' — ' + (useMap[item.tag] || 'For commissions');
     overlay.appendChild(cap);
     overlay.appendChild(tg);
