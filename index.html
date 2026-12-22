@@ -792,6 +792,8 @@ html[data-time="dusk"] footer{background:rgba(30,21,13,.55)}
 /* 柱: PC（1280px以上）のみ両端に固定、約3分の1は画面外。柱頭が上（ヘッダー下端94pxに接する）・台座は下端 */
 @media(min-width:1280px){
   section{padding-left:5.5rem;padding-right:5.5rem}
+  /* フッターのロゴ（左）とsoundボタン等（右）が柱に当たらないよう、柱の見える幅（2/3）＋余白分だけ内側へ寄せる。昼ロゴの負マージン分も見込む */
+  footer{padding-left:calc(clamp(96px,calc((100vw - 1180px)*.75),140px)*.6667 + 4rem);padding-right:calc(clamp(96px,calc((100vw - 1180px)*.75),140px)*.6667 + 3rem)}
   html::before,html::after{content:"";position:fixed;top:0;bottom:-2px;z-index:0;pointer-events:none;
     --img-col-w:clamp(96px,calc((100vw - 1180px)*.75),140px);width:var(--img-col-w);
     background-image:url("assets/column-top.webp"),url("assets/column-base.webp"),url("assets/column-shaft.webp");
@@ -816,7 +818,7 @@ html[data-time="dusk"] footer{background:rgba(30,21,13,.55)}
 /* 木の額16px＋黒マット10px。写真にはフィルターを掛けない（暗転のみ既存仕様） */
 .gallery-frame{position:relative;overflow:hidden;isolation:isolate;width:100%;background:#0a0806;padding:26px;box-shadow:0 3px 6px rgba(0,0,0,.28),6px 14px 28px rgba(0,0,0,.22)}
 .gallery-frame::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border:16px solid transparent;
-  border-image-source:url("assets/frame-wood.webp");border-image-slice:74;border-image-repeat:stretch;filter:brightness(.55) saturate(.8)}
+  border-image-source:url("assets/frame-wood2.webp");border-image-slice:74;border-image-repeat:stretch;filter:brightness(.55) saturate(.8)}
 html[data-time="dawn"] .gallery-frame::before,html[data-time="morning"] .gallery-frame::before,html[data-time="day"] .gallery-frame::before{filter:brightness(1.02)}
 html[data-time="dusk"] .gallery-frame::before{filter:sepia(.35) brightness(.82) saturate(1.05)}
 html[data-time="night"] .gallery-frame::before{filter:brightness(.55) saturate(.8)}
@@ -827,7 +829,7 @@ html[data-time="night"] .gallery-frame::before{filter:brightness(.55) saturate(.
   box-shadow:0 2px 3px rgba(0,0,0,.25),3px 8px 16px rgba(0,0,0,.24)}
 .gallery-item:hover .gallery-overlay{opacity:1}
 .gallery-overlay::before{content:"";position:absolute;inset:0;z-index:-1;border:26px solid transparent;
-  border-image-source:url("assets/plate-brass.webp");border-image-slice:34 fill;border-image-repeat:stretch}
+  border-image-source:url("assets/plate-brass2.webp");border-image-slice:34 fill;border-image-repeat:stretch}
 html[data-time="dawn"] .gallery-overlay::before{filter:sepia(.10) brightness(1.08) saturate(.82)}
 html[data-time="morning"] .gallery-overlay::before{filter:sepia(.03) brightness(1.13) saturate(.80)}
 html[data-time="day"] .gallery-overlay::before{filter:brightness(1.14) saturate(.80)}
@@ -839,7 +841,7 @@ html[data-time="night"] .gallery-overlay::before{filter:sepia(.20) brightness(.7
 /* Aboutのポートレートにも同じ額を */
 .about-visual{position:relative;isolation:isolate;background:#0a0806;padding:26px;box-shadow:0 3px 6px rgba(0,0,0,.28),6px 14px 28px rgba(0,0,0,.22)}
 .about-visual::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border:16px solid transparent;
-  border-image-source:url("assets/frame-wood.webp");border-image-slice:74;border-image-repeat:stretch;filter:brightness(.55) saturate(.8)}
+  border-image-source:url("assets/frame-wood2.webp");border-image-slice:74;border-image-repeat:stretch;filter:brightness(.55) saturate(.8)}
 html[data-time="dawn"] .about-visual::before,html[data-time="morning"] .about-visual::before,html[data-time="day"] .about-visual::before{filter:brightness(1.02)}
 html[data-time="dusk"] .about-visual::before{filter:sepia(.35) brightness(.82) saturate(1.05)}
 html[data-time="night"] .about-visual::before{filter:brightness(.55) saturate(.8)}
