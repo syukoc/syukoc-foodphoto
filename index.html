@@ -824,12 +824,12 @@ html[data-time="dusk"] .gallery-frame::before{filter:sepia(.35) brightness(.82) 
 html[data-time="night"] .gallery-frame::before{filter:brightness(.55) saturate(.8)}
 .gallery-frame img{width:100%;display:block}
 /* 真鍮プレートの札: 写真の下に置く。9分割でネジ固定、文字は濃く大きく */
-.gallery-item .gallery-overlay{position:relative;inset:auto;opacity:1;background:none;display:block;
+.gallery-item .gallery-overlay{position:relative;inset:auto;opacity:1;background:#7a5c2e;display:block;
   width:min(300px,92%);margin-top:16px;padding:16px 40px 17px;text-align:center;isolation:isolate;
   box-shadow:0 2px 3px rgba(0,0,0,.25),3px 8px 16px rgba(0,0,0,.24)}
 .gallery-item:hover .gallery-overlay{opacity:1}
 .gallery-overlay::before{content:"";position:absolute;inset:0;z-index:-1;border:26px solid transparent;
-  border-image-source:url("assets/plate-brass2.webp");border-image-slice:34 fill;border-image-repeat:stretch}
+  border-image-source:url("assets/plate-brass3.webp");border-image-slice:34 fill;border-image-repeat:stretch}
 html[data-time="dawn"] .gallery-overlay::before{filter:sepia(.10) brightness(1.08) saturate(.82)}
 html[data-time="morning"] .gallery-overlay::before{filter:sepia(.03) brightness(1.13) saturate(.80)}
 html[data-time="day"] .gallery-overlay::before{filter:brightness(1.14) saturate(.80)}
