@@ -893,6 +893,23 @@ html[data-time="dawn"] .stat-label,html[data-time="morning"] .stat-label,html[da
   .gallery-item .gallery-overlay{box-shadow:1px 2px 4px rgba(0,0,0,.10)}
 }
 </style>
+<style>
+/* 2026-12-22 brushup round4 — ヒーロー小文字の地・影の濃さ微調整（額.18／札.14）・本館リンクのスマホ収まり */
+/* 文字ブロックの後ろだけに薄い暗い地。作品全体には被せない */
+.hero-content{background:linear-gradient(92deg,rgba(10,8,6,.46) 0%,rgba(10,8,6,.34) 72%,rgba(10,8,6,0) 100%);padding:1.5rem 2.2rem 1.5rem 1.6rem;margin-left:-1.6rem;border-radius:6px;box-shadow:0 0 42px 18px rgba(10,8,6,.22)}
+.hero-sub{color:rgba(245,240,232,.88)}
+html[data-time="dawn"] .hero-sub,html[data-time="morning"] .hero-sub,html[data-time="day"] .hero-sub{color:rgba(245,240,232,.88)}
+.hero-title-jp{color:rgba(245,240,232,.85)}
+.hero .today-plate{color:rgba(245,240,232,.9)}
+.gallery-frame,.about-visual{box-shadow:2px 4px 10px rgba(0,0,0,.18)}
+.gallery-item .gallery-overlay{box-shadow:1px 2px 5px rgba(0,0,0,.14)}
+@media(max-width:640px){
+  .hero-content{padding:1.1rem 1.2rem;margin-left:0;background:linear-gradient(180deg,rgba(10,8,6,.26),rgba(10,8,6,.48));box-shadow:0 0 42px 18px rgba(10,8,6,.28)}
+  .annex-commission{font-size:.8rem;letter-spacing:.02em}
+  .gallery-frame,.about-visual{box-shadow:1px 3px 8px rgba(0,0,0,.15)}
+  .gallery-item .gallery-overlay{box-shadow:1px 2px 4px rgba(0,0,0,.11)}
+}
+</style>
 </head>
 
 <body>
@@ -910,7 +927,7 @@ html[data-time="dawn"] .stat-label,html[data-time="morning"] .stat-label,html[da
 <!-- HERO -->
 <section class="hero">
   <div class="hero-bg"></div>
-  <div class="hero-single"><img width="1206" height="1706" src="images/hero-pain-au-chocolat.jpg" alt="Pain au chocolat on a dark table — food photography by Masahiro Okumura (syukoc)"></div>
+  <div class="hero-single"><img width="1206" height="1706" fetchpriority="high" loading="eager" decoding="async" src="images/hero-pain-au-chocolat.jpg" alt="Pain au chocolat on a dark table — food photography by Masahiro Okumura (syukoc)"></div>
   <div class="hero-overlay"></div>
   <div class="hero-content">
     <p class="hero-eyebrow">Food Photography — Nagoya</p>
