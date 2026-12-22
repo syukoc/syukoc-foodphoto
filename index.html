@@ -837,7 +837,10 @@ html[data-time="dusk"] .gallery-overlay::before{filter:sepia(.28) brightness(.96
 html[data-time="night"] .gallery-overlay::before{filter:sepia(.20) brightness(.74) saturate(.78)}
 .gallery-overlay .gallery-caption{color:#170d02!important;font-size:1.15rem;font-weight:600;margin-bottom:.2rem;text-shadow:0 1px 1px rgba(255,242,210,.55),0 -1px 0 rgba(30,18,4,.35)}
 .gallery-overlay .gallery-tag{color:#2c1c07!important;font-weight:600;text-shadow:0 1px 1px rgba(255,242,210,.50)}
-@media(max-width:560px){.gallery-item .gallery-overlay{padding:14px 34px 15px}}
+@media(max-width:640px){.gallery-item .gallery-overlay{width:min(240px,78%);padding:10px 26px 11px;margin-top:12px}
+.gallery-overlay::before{border-width:18px}
+.gallery-overlay .gallery-caption{font-size:1rem}
+.gallery-overlay .gallery-tag{font-size:.72rem;letter-spacing:.12em;line-height:1.55}}
 /* Aboutのポートレートにも同じ額を */
 .about-visual{position:relative;isolation:isolate;background:#0a0806;padding:26px;box-shadow:0 3px 6px rgba(0,0,0,.28),6px 14px 28px rgba(0,0,0,.22)}
 .about-visual::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border:16px solid transparent;
