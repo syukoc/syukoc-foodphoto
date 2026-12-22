@@ -851,6 +851,22 @@ html[data-time="dusk"] .about-visual::before{filter:sepia(.35) brightness(.82) s
 html[data-time="night"] .about-visual::before{filter:brightness(.55) saturate(.8)}
 .about-accent,.about-accent2{display:none}
 </style>
+<style>
+/* 2026-12-22 brushup round2 */
+.entrance-line-en{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.05rem;color:rgba(245,240,232,.78);margin-top:.35rem}
+.annex-commission{margin:-1.2rem 0 1.6rem;font-size:.85rem;letter-spacing:.06em}
+.annex-commission a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(201,168,76,.45);padding-bottom:2px}
+html[data-time="dawn"] .annex-commission a,html[data-time="morning"] .annex-commission a,html[data-time="day"] .annex-commission a{color:#7d5f24;border-bottom-color:rgba(125,95,36,.45)}
+/* 額と写真の間に2pxの暗いマット＋内側影（外寸不変） */
+.gallery-frame::after,.about-visual::after{content:"";position:absolute;inset:24px;z-index:2;pointer-events:none;border:2px solid #171411;box-shadow:inset 0 0 4px rgba(0,0,0,.35)}
+/* 真鍮札の彫り込み */
+.gallery-overlay .gallery-caption{text-shadow:0 1px 0 rgba(255,255,255,.18),0 -1px 0 rgba(45,31,17,.25)}
+.gallery-overlay .gallery-tag{text-shadow:0 1px 0 rgba(255,255,255,.16),0 -1px 0 rgba(45,31,17,.20)}
+/* 作品の暗転を浅く（明るさのみ） */
+.gallery-item img{filter:brightness(.85)}
+.gallery-item:hover img{filter:brightness(1)}
+@media(max-width:640px){.gallery-overlay .gallery-caption{font-size:.94rem;line-height:1.25}}
+</style>
 </head>
 
 <body>
@@ -878,10 +894,11 @@ html[data-time="night"] .about-visual::before{filter:brightness(.55) saturate(.8
       <em>語る</em>一皿。
     </h1>
     <p class="hero-sub">
-      名古屋を拠点に、料理の本質を光・構図・質感で捉えるフード専門カメラマン。レストラン、食品ブランド、出版メディアへのビジュアル制作。
+      Food photographer based in Nagoya, Japan — commercial and editorial photography for restaurants, food brands and publications.
     </p>
     <a href="#portfolio" class="hero-cta">View Portfolio</a>
     <p class="entrance-line">Light, before it leaves</p>
+    <p class="entrance-line-en">Food, told in light and shadow</p>
     <p class="today-plate" id="todayPlate"></p>
   </div>
   <div class="scroll-line">
@@ -896,7 +913,7 @@ html[data-time="night"] .about-visual::before{filter:brightness(.55) saturate(.8
       <div class="section-label">Portfolio</div>
       <h2 class="portfolio-title">Selected<br><em>Works</em></h2>
     </div>
-    <p class="portfolio-note">レストラン・食品ブランド・雑誌媒体向けのコマーシャル＆<span class="nb">エディトリアル撮影。</span></p>
+    <p class="portfolio-note">Commercial and editorial food photography for restaurants, food brands and magazines.</p>
   </div>
   <div class="gallery-filters" id="galleryFilters">
     <button class="filter-btn active" data-filter="All">All</button>
@@ -905,6 +922,7 @@ html[data-time="night"] .about-visual::before{filter:brightness(.55) saturate(.8
     <button class="filter-btn" data-filter="Japanese">Japanese</button>
     <button class="filter-btn" data-filter="Commercial">Commercial</button>
   </div>
+  <p class="annex-commission"><a href="https://syukoc.net" target="_blank" rel="noopener">ご依頼・料金は本館へ →</a></p>
   <div class="gallery" id="gallery"></div>
 </section>
 
@@ -921,8 +939,7 @@ html[data-time="night"] .about-visual::before{filter:brightness(.55) saturate(.8
       料理が持つ<br><em>表情</em>を、光で。
     </h2>
     <p class="about-body">
-      奥村昌弘（おくむらまさひろ）。名古屋を拠点に、料理の情感・質感・温度感を光と構図で表現するフード専門カメラマン。国際写真賞で12の受賞歴を持っています。<br><br>
-      Food photographer in Nagoya, working with chiaroscuro light and still life
+Masahiro Okumura (syukoc), a food photographer based in Nagoya, Japan. Twelve international awards for still-life food photography in chiaroscuro light, made for restaurants, food brands and editorial clients.
     </p>
     <div class="about-stats">
       <div>
