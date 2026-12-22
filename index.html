@@ -927,7 +927,7 @@ html[data-time="dawn"] .hero-sub,html[data-time="morning"] .hero-sub,html[data-t
 <!-- HERO -->
 <section class="hero">
   <div class="hero-bg"></div>
-  <div class="hero-single"><img width="1206" height="1706" fetchpriority="high" loading="eager" decoding="async" src="images/hero-pain-au-chocolat.jpg" alt="Pain au chocolat on a dark table — food photography by Masahiro Okumura (syukoc)"></div>
+  <div class="hero-single"><img width="1206" height="1706" fetchpriority="high" loading="eager" decoding="async" src="images/hero-pain-au-chocolat.webp" srcset="images/hero-pain-au-chocolat-700.webp 700w, images/hero-pain-au-chocolat.webp 1206w" sizes="100vw" alt="Pain au chocolat on a dark table — food photography by Masahiro Okumura (syukoc)"></div>
   <div class="hero-overlay"></div>
   <div class="hero-content">
     <p class="hero-eyebrow">Food Photography — Nagoya</p>
@@ -974,7 +974,7 @@ html[data-time="dawn"] .hero-sub,html[data-time="morning"] .hero-sub,html[data-t
 <section id="about">
   <div class="about-visual reveal">
     <div class="about-accent"></div>
-    <img width="900" height="1273" loading="lazy" decoding="async" src="portrait.jpg" alt="Masahiro Okumura — food photographer based in Nagoya, Japan" style="width:100%;height:auto;display:block">
+    <img width="900" height="1273" loading="lazy" decoding="async" src="portrait.webp" srcset="portrait-700.webp 700w, portrait.webp 900w" sizes="(max-width:760px) 92vw, 450px" alt="Masahiro Okumura — food photographer based in Nagoya, Japan" style="width:100%;height:auto;display:block">
     <div class="about-accent2"></div>
   </div>
   <div class="about-content reveal">
@@ -1164,13 +1164,26 @@ const galleryItems = [
   { label: "Floating Madeleine", tag: "Commercial", src: "images/15-floating-madeleine.jpg" }
 ];
 
+function webpBase(src){ return src.replace(/\.jpg$/, ''); }
+function webpFullW(src){
+  if(src.indexOf('16-the-quiet-table')>-1 || src.indexOf('hero-')>-1) return 1206;
+  if(src.indexOf('05-focaccia')>-1 || src.indexOf('09-mandarin')>-1) return 1200;
+  return 848;
+}
+function webpSrcset(src){
+  var b=webpBase(src);
+  return b+'-700.webp 700w, '+b+'.webp '+webpFullW(src)+'w';
+}
+
 function drawGallery() {
   var gallery = document.getElementById('gallery');
   galleryItems.forEach(function(item) {
     var div = document.createElement('div');
     div.className = 'gallery-item';
     var img = document.createElement('img');
-    img.src = item.src;
+    img.src = webpBase(item.src)+'.webp';
+    img.srcset = webpSrcset(item.src);
+    img.sizes = '(max-width:699px) 92vw, (max-width:1099px) 46vw, 33vw';
     img.loading = 'lazy';
     img.decoding = 'async';
     img.alt = item.label + ' — food photography by Masahiro Okumura (syukoc)';
@@ -1225,7 +1238,7 @@ function drawGallery() {
     if (!vis.length) return;
     lbPos = (pos + vis.length) % vis.length;
     var it = galleryItems[vis[lbPos]];
-    lbImg.src = it.src;
+    lbImg.removeAttribute('srcset'); lbImg.src = webpBase(it.src)+'.webp';
     lbImg.alt = it.label + ' — food photography by Masahiro Okumura (syukoc)';
     lbTitle.textContent = it.label;
     lbTag.textContent = it.tag;
@@ -1383,7 +1396,7 @@ document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
     var dayNum=Math.floor((now-new Date(now.getFullYear(),0,0))/86400000);
     var w=galleryItems[dayNum%galleryItems.length];
     var heroImg=document.querySelector('.hero-single img');
-    if(heroImg){ heroImg.src=w.src; heroImg.alt=w.label+' — food photography by Masahiro Okumura (syukoc)'; }
+    if(heroImg){ heroImg.srcset=webpSrcset(w.src); heroImg.sizes='100vw'; heroImg.src=webpBase(w.src)+'.webp'; heroImg.alt=w.label+' — food photography by Masahiro Okumura (syukoc)'; }
     var plate=document.getElementById('todayPlate');
     if(plate) plate.textContent='Work of the Day — '+w.label;
   }
