@@ -867,6 +867,32 @@ html[data-time="dawn"] .annex-commission a,html[data-time="morning"] .annex-comm
 .gallery-item:hover img{filter:brightness(1)}
 @media(max-width:640px){.gallery-overlay .gallery-caption{font-size:.94rem;line-height:1.25}}
 </style>
+<style>
+/* 2026-12-22 brushup round3 — 英語見出し・ラベル・影の方向統一・小文字コントラスト */
+.hero-title{font-size:clamp(2.3rem,6.2vw,4.4rem)}
+.hero-title-jp{display:block;margin-top:1rem;font-family:'Zen Old Mincho',serif;font-size:.95rem;font-weight:400;letter-spacing:.34em;color:rgba(245,240,232,.72)}
+.about-title-jp{display:block;margin-top:.9rem;font-family:'Zen Old Mincho',serif;font-size:.9rem;font-weight:400;letter-spacing:.3em;color:var(--gray)}
+.stat-num-sm{font-size:1.55rem;line-height:1.2}
+.filter-label{margin:0 0 .7rem;font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gray)}
+html[data-time="dawn"] .filter-label,html[data-time="morning"] .filter-label,html[data-time="day"] .filter-label{color:#6b5426}
+.annex-commission-jp{display:block;margin-top:.25rem;font-size:.75rem;letter-spacing:.14em;opacity:.75}
+/* 影は左上からの光で統一（置き換え、重ねない） */
+.gallery-frame,.about-visual{box-shadow:2px 4px 10px rgba(0,0,0,.20)}
+.gallery-item .gallery-overlay{box-shadow:1px 2px 5px rgba(0,0,0,.13)}
+/* 小さい文字のコントラスト */
+.stat-label{color:rgba(245,240,232,.68)}
+html[data-time="dawn"] .stat-label,html[data-time="morning"] .stat-label,html[data-time="day"] .stat-label{color:rgba(33,28,20,.72)}
+.filter-btn{opacity:.72}
+.filter-btn.active{opacity:1}
+@media(max-width:640px){
+  .hero-title{font-size:clamp(2rem,9.5vw,2.6rem)}
+  .stat-num-sm{font-size:1.12rem;white-space:normal;line-height:1.25}
+  .gallery-item{margin-bottom:48px}
+  .gallery-overlay .gallery-tag{letter-spacing:.06em}
+  .gallery-frame,.about-visual{box-shadow:1px 3px 8px rgba(0,0,0,.16)}
+  .gallery-item .gallery-overlay{box-shadow:1px 2px 4px rgba(0,0,0,.10)}
+}
+</style>
 </head>
 
 <body>
@@ -890,15 +916,15 @@ html[data-time="dawn"] .annex-commission a,html[data-time="morning"] .annex-comm
     <p class="hero-eyebrow">Food Photography — Nagoya</p>
     <p class="open-guide" id="openGuide">Now showing in gallery light</p>
     <h1 class="hero-title">
-      光と影が<br>
-      <em>語る</em>一皿。
+      A dish, told<br>
+      through <em>light and shadow</em>.
+      <span class="hero-title-jp">光と影が語る一皿</span>
     </h1>
     <p class="hero-sub">
       Food photographer based in Nagoya, Japan — commercial and editorial photography for restaurants, food brands and publications.
     </p>
     <a href="#portfolio" class="hero-cta">View Portfolio</a>
     <p class="entrance-line">Light, before it leaves</p>
-    <p class="entrance-line-en">Food, told in light and shadow</p>
     <p class="today-plate" id="todayPlate"></p>
   </div>
   <div class="scroll-line">
@@ -915,6 +941,7 @@ html[data-time="dawn"] .annex-commission a,html[data-time="morning"] .annex-comm
     </div>
     <p class="portfolio-note">Commercial and editorial food photography for restaurants, food brands and magazines.</p>
   </div>
+  <p class="filter-label">Filter by category</p>
   <div class="gallery-filters" id="galleryFilters">
     <button class="filter-btn active" data-filter="All">All</button>
     <button class="filter-btn" data-filter="Still Life">Still Life</button>
@@ -922,7 +949,7 @@ html[data-time="dawn"] .annex-commission a,html[data-time="morning"] .annex-comm
     <button class="filter-btn" data-filter="Japanese">Japanese</button>
     <button class="filter-btn" data-filter="Commercial">Commercial</button>
   </div>
-  <p class="annex-commission"><a href="https://syukoc.net" target="_blank" rel="noopener">ご依頼・料金は本館へ →</a></p>
+  <p class="annex-commission"><a href="https://syukoc.net" target="_blank" rel="noopener">Commissions &amp; pricing on the main site →<span class="annex-commission-jp">ご依頼・料金は本館へ</span></a></p>
   <div class="gallery" id="gallery"></div>
 </section>
 
@@ -936,7 +963,8 @@ html[data-time="dawn"] .annex-commission a,html[data-time="morning"] .annex-comm
   <div class="about-content reveal">
     <div class="section-label">About</div>
     <h2 class="about-title">
-      料理が持つ<br><em>表情</em>を、光で。
+      The character of food,<br><em>revealed by light</em>.
+      <span class="about-title-jp">料理が持つ表情を、光で</span>
     </h2>
     <p class="about-body">
 Masahiro Okumura (syukoc), a food photographer based in Nagoya, Japan. Twelve international awards for still-life food photography in chiaroscuro light, made for restaurants, food brands and editorial clients.
@@ -947,12 +975,12 @@ Masahiro Okumura (syukoc), a food photographer based in Nagoya, Japan. Twelve in
         <span class="stat-label">Award Wins</span>
       </div>
       <div>
-        <span class="stat-num">名古屋</span>
-        <span class="stat-label">Base of Operations</span>
+        <span class="stat-num">Nagoya</span>
+        <span class="stat-label">Base</span>
       </div>
       <div>
-        <span class="stat-num">Food</span>
-        <span class="stat-label">専門分野</span>
+        <span class="stat-num stat-num-sm">Food Photography</span>
+        <span class="stat-label">Specialty</span>
       </div>
     </div>
     <div class="awards">
@@ -1137,7 +1165,7 @@ function drawGallery() {
     cap.textContent = item.label;
     var tg = document.createElement('div');
     tg.className = 'gallery-tag';
-    var useMap = {'Still Life':'Chiaroscuro still life','Bakery & Sweets':'For seasonal product launches','Japanese':'For wagashi & tea brands','Commercial':'For packaging & campaigns'};
+    var useMap = {'Still Life':'for menu & editorial','Bakery & Sweets':'for seasonal launch','Japanese':'for wagashi & tea','Commercial':'for packaging'};
     tg.textContent = item.tag + ' — ' + (useMap[item.tag] || 'For commissions');
     overlay.appendChild(cap);
     overlay.appendChild(tg);
